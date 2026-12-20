@@ -9,7 +9,7 @@ export const shop = {
   anjoUrl: 'https://www.indiacurry-haruka.com/',
 };
 export const site = {
-  baseUrl: '',     // 公開URLが決まったら入れる（例 'https://example.com/'）。hreflang・canonical・SNS画像に使う
+  baseUrl: 'https://oga-0923.github.io/Haruka-HP2/',     // 公開URLが決まったら入れる（例 'https://example.com/'）。hreflang・canonical・SNS画像に使う
   noindex: true,   // 提案段階なので検索に出さない。正式公開のときに false にする
 };
 // お知らせ: [日付, data/i18n.mjs のキー, 表示終了日（この日まで表示。なければ null）]

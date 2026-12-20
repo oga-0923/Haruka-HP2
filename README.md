@@ -32,4 +32,4 @@
 
 ## 正式公開のとき
 
-`data/shop.mjs` の `baseUrl` に公開URLを入れ、`noindex` を `false` にして `node build.mjs` を実行します。
+現在は確認用に https://oga-0923.github.io/Haruka-HP2/ で公開中（検索には出ない設定）。独自ドメインなどに移すときは `data/shop.mjs` の `baseUrl` を変え、`noindex` を `false` にして `node build.mjs` を実行します。
