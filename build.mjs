@@ -9,6 +9,7 @@ const OUT = new URL('./docs/', import.meta.url).pathname;
 const PAGES = ['index', 'lunch', 'dinner', 'takeout', 'info', 'coupon'];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const num = n => Number(n).toLocaleString('en-US');
+const SERIF = { ja: ['Zen Old Mincho', 'Zen+Old+Mincho:wght@500;700'], zh: ['Noto Serif SC', 'Noto+Serif+SC:wght@500;700'], hi: ['Noto Serif Devanagari', 'Noto+Serif+Devanagari:wght@500;700'], bn: ['Noto Serif Bengali', 'Noto+Serif+Bengali:wght@500;700'], ar: ['Noto Naskh Arabic', 'Noto+Naskh+Arabic:wght@500;700'] };
 const ver = Date.now().toString(36);
 
 function makeSite(lang, li) {
@@ -40,7 +41,7 @@ function makeSite(lang, li) {
     <div><h3>${t('swap')}</h3>${swapRows(M.naanSwap)}${extra ? `<h3>${t('extra')}</h3>${rows(M.lunchExtras)}` : ''}</div>
     <div><h3>${t('setdrink')}</h3>${chips(drinks)}</div></div></section>`;
   const note = () => `<p class="note">${t('tax')}${t('engnote') ? ' ' + t('engnote') : ''}</p>`;
-  const top = (k, body, f) => `<section class="top"><div class="wrap"><div><h1>${t(k)}</h1>${body}</div>${f ? img('cut_' + f, '', 560, 380, true) : ''}</div></section>`;
+  const top = (k, body, f) => `<section class="top">${f ? img(f, '', 1280, 720, true) : ''}<div class="wrap"><h1>${t(k)}</h1>${body}</div></section>`;
   const status = () => `<p class="status" data-status><bdi>${shop.lunch.join('–')} / ${shop.dinner.join('–')}</bdi></p>`;
   const facts = () => `<dl class="facts">
     <div><dt>${t('address')}</dt><dd>${t('addr')}</dd></div>
@@ -55,30 +56,35 @@ function makeSite(lang, li) {
   const gl = [...M.curries, ...M.others];
 
   const body = {
-    index: () => `<section class="hero"><div class="wrap"><div class="copy"><h1>${t('h1')}</h1><p class="lead">${t('lead')}</p>${status()}
-      <p class="go"><a class="btn" href="lunch.html">${t('lunch')}</a><a class="btn" href="dinner.html">${t('dinner')}</a></p></div>
-      <div class="table" aria-hidden="true">${img('cut_plane_nan', '', 467, 382, true)}${img('cut_curry', '', 566, 376, true)}${img('cut_chicken_sag', '', 562, 384, true)}${img('cut_tandoori_chicken', '', 571, 310, true)}</div>
-      <p class="rule">${t('naanrule')}</p></div></section>
+    index: () => {
+      const find = en => gl.flatMap(g => g.items).find(x => x.name.en === en);
+      const sig = [['cut_butter_chicken', 'Butter Chicken'], ['cut_plane_nan', 'Plain Naan'], ['cut_tandoori_chicken', 'Tandoori Chicken']].map(([f, en]) => {
+        const i = find(en); const [l, v] = i.prices[0];
+        return `<li>${img(f, '', 560, 380)}<div${dl}><h3>${nm(i.name)}</h3><p>${nm(i.desc)}</p></div><p class="price"><span>${l ? `<i>${l}</i>` : ''}${yen(num(Math.round(v * 1.1)))}</span></p></li>`;
+      }).join('');
+      return `<section class="hero"><video id="film" src="${R}video/hero.mp4" poster="${R}img/ph_curry.webp" muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
+      <div class="wrap"><h1>${t('h1').replaceAll('|', '<br>')}</h1><div class="copy"><p class="lead">${t('lead')}</p>${status()}<p class="go"><a class="btn" href="dinner.html">${t('seemenu')}</a>${callBtn('line')}</p></div></div>
+      <button id="filmbtn" data-pause="${t('pause')}" data-play="${t('play')}" aria-label="${t('pause')}"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path class="i1" d="M7 5h3.4v14H7zM13.6 5H17v14h-3.4z"/><path class="i2" d="M8 5v14l11-7z"/></svg></button></section>
+    <section class="sig"><div class="wrap"><h2>${t('sig')}</h2><ul>${sig}</ul></div></section>
+    <section class="full right">${img('ph_naan', '', 1280, 720)}<div class="wrap"><div><h2>${t('naanh')}</h2><p>${t('naanrule')}</p></div></div></section>
+    <section class="band doors"><div class="wrap"><h2>${t('menu')}</h2><ul>${[['lunch', 'ph_cheese', 'ml'], ['dinner', 'ph_tandoor', 'md'], ['takeout', 'ph_table', 'mt']].map(([p, f, d]) => `<li><a href="${p}.html"><span class="pic">${img(f, '', 1280, 720)}</span><b>${t(p)}</b><span>${t(d)}</span><u>${t('seemenu')}</u></a></li>`).join('')}</ul></div></section>
     <section class="deals"><div class="wrap"><h2>${t('deals')}</h2><ul>
       <li data-thu><p class="when">${t('thu')} <em hidden>${t('today')}</em></p><p class="big"><bdi>20%<small>OFF</small></bdi></p><p>${t('thud')}</p></li>
       <li><p class="when">${t('beer')}</p><p class="big"><bdi>${lang === 'ja' ? '330<small>円</small>' : '<small>¥</small>330'}</bdi></p><p>${t('beerd')}</p></li>
-      <li><p class="when">${t('cash')}</p><p class="big"><bdi>10%<small>OFF</small></bdi></p><p>${t('cashd')}</p><a class="btn line" href="coupon.html">${t('usecoupon')}</a></li></ul></div></section>
+      <li><p class="when">${t('cash')}</p><p class="big"><bdi>10%<small>OFF</small></bdi></p><p>${t('cashd')}</p><a class="more" href="coupon.html">${t('usecoupon')}</a></li></ul></div></section>
+    <section class="full">${img('spices', '', 1280, 720)}<div class="wrap"><div><h2>${t('about')}</h2><p>${t('aboutd')}</p><a class="btn line" href="info.html#story">${t('watch')}</a></div></div></section>
     <section class="band how"><div class="wrap"><h2>${t('how')}</h2><ol class="steps">
-      <li>${img('butter_chicken')}<h3>${t('how1')}</h3>${chips(M.setCurries)}</li>
-      <li class="heat"><h3>${t('how2')}</h3>${spice()}</li>
-      <li>${img('plane_nan')}<h3>${t('how3')}</h3><p>${t('how3d')}</p></li></ol></div></section>
-    <section class="doors"><h2 class="vh">${t('menu')}</h2>${[['lunch', 'a_lunch', 'ml'], ['dinner', 'mix_grill', 'md'], ['takeout', 'nan_roll_1', 'mt']].map(([p, f, d]) => `<a href="${p}.html">${img(f)}<span><b>${t(p)}</b><span>${t(d)}</span><u>${t('seemenu')}</u></span></a>`).join('')}</section>
-    <section class="kitchen">${img('spices', '', 1280, 720)}<div class="wrap"><div><h2>${t('about')}</h2><p>${t('aboutd')}</p><a class="btn line" href="info.html#story">${t('watch')}</a></div></div></section>
-    <section class="party"><div class="wrap"><div><h2>${t('party')}</h2><p class="big"><bdi>${lang === 'ja' ? '3,410<small>円</small>' : '<small>¥</small>3,410'}</bdi></p><p>${t('partyp')}</p></div>
-      <div><p class="lead">${t('partyd')}</p><p>${t('partyi')}</p><p><strong>${t('partyr')}</strong></p>${callBtn()}</div></div></section>
-    <section class="band inside"><div class="wrap"><h2>${t('inside')}</h2><p>${t('insided')}</p></div><div class="photos">${['top_img20', 'top_img24', 'top_img22', 'top_img23'].map(f => img(f, '', 1000, 500)).join('')}</div></section>
-    <section class="band"><div class="wrap cols two"><div><h2>${t('news')}</h2><ul class="news">${news.map(([d, k, u]) => `<li${u ? ` data-until="${u}"` : ''}><time>${d}</time><p>${t(k)}</p></li>`).join('')}</ul></div>
-      <div><h2>${t('info')}</h2>${facts()}<a class="btn" href="${mapHref}" target="_blank" rel="noopener">${t('openmap')}</a></div></div></section>`,
+      <li><h3>${t('how1')}</h3>${chips(M.setCurries)}</li><li><h3>${t('how2')}</h3>${spice()}</li><li><h3>${t('how3')}</h3><p>${t('how3d')}</p>${img('plane_nan')}</li></ol></div></section>
+    <section class="party">${img('ph_table', '', 1280, 720)}<div><h2>${t('party')}</h2><p class="big"><bdi>${lang === 'ja' ? '3,410<small>円</small>' : '<small>¥</small>3,410'}</bdi></p><p>${t('partyp')}</p><p>${t('partyd')}</p><p class="sub">${t('partyi')}</p><p><strong>${t('partyr')}</strong></p>${callBtn()}</div></section>
+    <section class="band inside"><div class="wrap"><h2>${t('inside')}</h2><p>${t('insided')}</p><div class="photos">${['top_img24', 'top_img22', 'top_img23'].map(f => img(f, '', 1000, 500)).join('')}</div></div></section>
+    <section class="band last"><div class="wrap cols two"><div><h2>${t('news')}</h2><ul class="news">${news.map(([d, k, u]) => `<li${u ? ` data-until="${u}"` : ''}><time>${d}</time><p>${t(k)}</p></li>`).join('')}</ul></div>
+      <div><h2>${t('info')}</h2>${facts()}<a class="btn" href="${mapHref}" target="_blank" rel="noopener">${t('openmap')}</a></div></div></section>`;
+    },
 
-    lunch: () => `${top('lunch', `<p class="lead">${hoursTxt('lunch')}</p><p>${t('naanrule')}</p>${status()}`, 'cheese_nan')}
+    lunch: () => `${top('lunch', `<p class="lead">${hoursTxt('lunch')}</p><p>${t('naanrule')}</p>${status()}`, 'ph_cheese')}
     <section class="band"><div class="wrap"><ul class="sets">${M.lunchSets.map(setCard).join('')}</ul>${note()}</div></section>${options(M.lunchDrinks, true)}`,
 
-    dinner: () => `${top('dinner', `<p class="lead">${hoursTxt('dinner')}</p><p>${t('naanrule')}</p>${status()}`, 'tandoori_chicken')}
+    dinner: () => `${top('dinner', `<p class="lead">${hoursTxt('dinner')}</p><p>${t('naanrule')}</p>${status()}`, 'ph_curry')}
     ${finder(['set', ...gl.map(g => g.id), 'drink'])}
     <section class="band hide" id="set"><div class="wrap"><h2>${t('set')}</h2><ul class="sets">${M.dinnerSets.map(setCard).join('')}</ul></div></section><div class="hide">${options(M.dinnerDrinks, false)}</div>
     <section class="band"><div class="wrap">${none()}${gl.map(g => group(g.id, g.items, false)).join('')}${note()}</div></section>
@@ -88,7 +94,7 @@ function makeSite(lang, li) {
       const tl = ([k, v, l]) => `<li class="set pick"><div><h3>${k ? (lang === 'ja' ? `${k}セット` : `${k} set`) : t('set')}</h3><p class="price"><span>${yen(v)}</span></p></div><ul class="minis"${dl}>${l.map(x => `<li>${img(x.img)}${nm(x.name)}</li>`).join('')}</ul></li>`;
       const bento = v => `<li class="set pick"><div><h3>${t('bento')}</h3><p class="price"><span>${yen(v)}</span></p></div><p>${t('bentod')}</p></li>`;
       const take = gl.map(g => ({ ...g, items: g.items.filter(i => i.take) }));
-      return `${top('takeout', `<p class="lead">${t('order')}</p><p>${t('noset')}</p>${status()}<p class="go">${callBtn()}</p>`, 'nan_roll_1').replace('cut_nan', 'nan').replace('class="top"', 'class="top photo"')}
+      return `${top('takeout', `<p class="lead">${t('order')}</p><p>${t('noset')}</p>${status()}<p class="go">${callBtn()}</p>`, 'ph_naan')}
       <section class="band"><div class="wrap"><h2>${t('tl')}</h2><p>${hoursTxt('lunch')}　${t('tincl')}<br>${t('tadd')}<br>${t('tnoc')}</p><ul class="picks">${M.takeLunch.map(tl).join('')}${bento('864')}</ul>
         <h3>${t('single')}</h3><ul class="dishes">${M.takeLunchSingles.map(i => card(i, true)).join('')}</ul></div></section>
       <section class="band options"><div class="wrap"><h2>${t('td')}</h2><p>${hoursTxt('dinner')}　${t('tincl')}<br>${t('tadd')}</p><ul class="picks">${tl(['', ...M.takeDinner])}${bento('972')}</ul></div></section>
@@ -97,13 +103,13 @@ function makeSite(lang, li) {
       <section class="band"><div class="wrap"><h2>${t('td')} — ${t('single')}</h2>${none()}${take.map(g => group(g.id, g.items, true)).join('')}${note()}</div></section>`;
     },
 
-    info: () => `<section class="top shop"><div class="wrap"><div><h1>${t('shop')}</h1>${status()}<p class="go">${callBtn()}</p></div>${img('shop_fukuroi', t('shop'), 768, 768, true)}</div></section>
-    <section class="band"><div class="wrap cols two"><div>${facts()}</div><div>${mapFrame()}<a class="btn" href="${mapHref}" target="_blank" rel="noopener">${t('openmap')}</a></div></div></section>
+    info: () => `${top('shop', `${status()}<p class="go">${callBtn()}</p>`, 'top_img23')}
+    <section class="band"><div class="wrap cols two"><div>${facts()}</div><div>${img('shop_fukuroi', t('shop'), 768, 768)}</div></div><div class="wrap mapbox">${mapFrame()}<a class="btn" href="${mapHref}" target="_blank" rel="noopener">${t('openmap')}</a></div></section>
     <section class="band options" id="story"><div class="wrap"><h2>${t('omoi')}</h2><p>${t('omoid')}</p><ul class="videos">${[['top', 'tandoor', 'v0'], ...[1, 2, 3, 4, 5].map(n => ['omoi' + n, 'v' + n, 'v' + n])].map(([f, p, k]) => `<li><video src="${R}video/${f}.mp4" poster="${R}img/${p}.webp" controls preload="none" playsinline width="1280" height="720" aria-label="${t(k)}"></video><h3>${t(k)}</h3></li>`).join('')}</ul></div></section>
     <section class="band"><div class="wrap"><h2>${t('anjo')}</h2><p>${t('anjod')}</p><p><a href="tel:${shop.anjoTel.replace(/-/g, '')}"><bdi>${shop.anjoTel}</bdi></a></p><a class="btn" href="${shop.anjoUrl}" target="_blank" rel="noopener">${t('site')}</a></div></section>`,
 
-    coupon: () => `<section class="top cp"><div class="wrap"><div><h1>${t('coupon')}</h1><p class="lead">${t('cpt')}</p>
-      <div class="ticket" lang="ja" dir="ltr"><div><p>インドカレー ハルカ 袋井店</p><p class="big">10%<small>OFF</small></p><p><b>ホームページ限定クーポン</b></p></div><ul><li>ランチ</li><li>ディナー</li><li>ディナーテイクアウト</li><li>現金払いのみ</li></ul></div></div></div></section>
+    coupon: () => `<section class="top cp"><div class="wrap"><h1>${t('coupon')}</h1><p class="lead">${t('cpt')}</p>
+      <div class="ticket" lang="ja" dir="ltr"><div><p>インドカレー ハルカ 袋井店</p><p class="big">10%<small>OFF</small></p><p><b>ホームページ限定クーポン</b></p></div><ul><li>ランチ</li><li>ディナー</li><li>ディナーテイクアウト</li><li>現金払いのみ</li></ul></div></div></section>
       <section class="band"><div class="wrap narrow"><h2>${t('cpr')}</h2><ul class="terms">${['cpf', 'tnoc', 'cp1', 'cp2', 'cp3'].map(k => `<li>${t(k)}</li>`).join('')}</ul></div></section>`,
   };
 
@@ -119,13 +125,13 @@ function makeSite(lang, li) {
     const url = (c, q) => site.baseUrl + (c === 'ja' ? '' : c + '/') + (q === 'index' ? '' : q + '.html');
     const seo = site.baseUrl ? `<link rel="canonical" href="${url(lang, p)}">${langs.map(([c]) => `<link rel="alternate" hreflang="${c}" href="${url(c, p)}">`).join('')}<meta property="og:image" content="${site.baseUrl}img/ogp.jpg">` : '';
     const html = `<!DOCTYPE html>
-<html lang="${lang === 'zh' ? 'zh-Hans' : lang}" dir="${lang === 'ar' ? 'rtl' : 'ltr'}">
+<html style="--serif:'${SERIF[lang]?.[0] ?? 'Cormorant'}'" lang="${lang === 'zh' ? 'zh-Hans' : lang}" dir="${lang === 'ar' ? 'rtl' : 'ltr'}">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title}</title><meta name="description" content="${t('lead')}">${site.noindex ? '<meta name="robots" content="noindex">' : ''}
 <meta property="og:title" content="${title}"><meta property="og:description" content="${t('lead')}"><meta property="og:type" content="website">${seo}
-<meta name="theme-color" content="#ffc31f"><link rel="icon" href="${R}img/icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#1d0a0b"><link rel="icon" href="${R}img/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@500;700&family=Cormorant:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700${SERIF[lang] && lang !== 'ja' ? '&family=' + SERIF[lang][1] : ''}&display=swap">
 <link rel="stylesheet" href="${R}style.css?v=${ver}"><script type="application/ld+json">${JSON.stringify(ld)}</script></head>
 <body data-page="${p}" data-l="${lang}">
 <header><div class="wrap"><a class="logo" href="index.html" aria-label="${t('shop')}"><b lang="ja">ハルカ</b></a>

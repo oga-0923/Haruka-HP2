@@ -50,3 +50,16 @@
     });
   }
 }
+{
+  // トップの映像：動きを減らす設定・通信節約のときは自動再生しない。停止ボタンつき
+  const v = document.getElementById('film'), b = document.getElementById('filmbtn');
+  if (v) {
+    const sync = () => { b.classList.toggle('stopped', v.paused); b.setAttribute('aria-label', v.paused ? b.dataset.play : b.dataset.pause); };
+    v.addEventListener('play', sync); v.addEventListener('pause', sync);
+    b.addEventListener('click', () => { if (v.paused) v.play().catch(sync); else v.pause(); });
+    if (!matchMedia('(prefers-reduced-motion:reduce)').matches && !navigator.connection?.saveData) v.play().catch(sync);
+    sync();
+    const head = document.querySelector('header'), on = () => head.classList.toggle('solid', scrollY > 40);
+    addEventListener('scroll', on, { passive: true }); on();
+  }
+}
