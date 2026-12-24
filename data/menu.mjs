@@ -124,10 +124,10 @@ export const lunchSets = [
 
 export const dinnerSets = [
   s('haruka_dinner','ハルカディナーセット','Haruka Dinner Set',1300,['カレー 1品（14種類から）',NR,SP,SA,'ドリンク'],['1 curry (from 14)',nr,sp,sa,'Drink']),
-  s('ladies_set1','レディースセット','Ladies’ Set',1600,['カレー 1品（16種類から）',NR,'生春巻き 3P','マライカバブ 1P',SP,SA,'ドリンク',DE],['1 curry (from 16)',nr,'Fresh spring rolls (3)','Malai kebab (1)',sp,sa,'Drink',de]),
-  s('tandori_dinner','タンドリーディナーセット','Tandoori Dinner Set',1800,['カレー 1品（16種類から）',NR,'タンドリーチキン 1P','シークカバブ 1P',SP,SA,'ドリンク',DE],['1 curry (from 16)',nr,'Tandoori chicken (1)','Seekh kebab (1)',sp,sa,'Drink',de]),
+  s('ladies_set1','レディースセット','Ladies’ Set',1600,['カレー 1品（14種類から）',NR,'生春巻き 3P','マライカバブ 1P',SP,SA,'ドリンク',DE],['1 curry (from 14)',nr,'Fresh spring rolls (3)','Malai kebab (1)',sp,sa,'Drink',de]),
+  s('tandori_dinner','タンドリーディナーセット','Tandoori Dinner Set',1800,['カレー 1品（14種類から）',NR,'タンドリーチキン 1P','シークカバブ 1P',SP,SA,'ドリンク',DE],['1 curry (from 14)',nr,'Tandoori chicken (1)','Seekh kebab (1)',sp,sa,'Drink',de]),
   s('dinner_special','ディナースペシャルセット','Dinner Special Set',1800,['カレー 1品（全種類から）','ナン 1品（全種類から）or サフランライス','タンドリー 1品（チキンティッカ 2P・マライティッカ 2P・シークカバブ 2P・ガーリックティッカ 2P・タンドリーチキン 1P から）','スープ',SA,'ドリンク（全種類から）'],['Any 1 curry','Any 1 naan, or saffron rice','1 tandoori: chicken tikka (2), malai tikka (2), seekh kebab (2), garlic tikka (2) or tandoori chicken (1)','Soup',sa,'Any drink']),
-  s('ebimayo_dinner','エビマヨディナーセット','Shrimp Mayo Dinner Set',2000,['カレー 1品（16種類から）',NR,'生春巻き 3P','エビマヨ 6P',SP,SA,'ドリンク',DE],['1 curry (from 16)',nr,'Fresh spring rolls (3)','Shrimp mayo (6)',sp,sa,'Drink',de]),
+  s('ebimayo_dinner','エビマヨディナーセット','Shrimp Mayo Dinner Set',2000,['カレー 1品（14種類から）',NR,'生春巻き 3P','エビマヨ 6P',SP,SA,'ドリンク',DE],['1 curry (from 14)',nr,'Fresh spring rolls (3)','Shrimp mayo (6)',sp,sa,'Drink',de]),
   s('chees_nan_dinner','チーズナンセット','Cheese Naan Set',1800,['カレー 2品（14種類から）','チーズナン or ナン or サフランライス','タンドリーチキン 1P',SP,SA,SD,DE],['2 curries (from 14)','Cheese naan, naan or saffron rice','Tandoori chicken (1)',sp,sa,sd,de]),
   s('asian_set','アジアンセット','Asian Set',1700,[C2,'ハーフチーズナン','サフランライス','生春巻き 3P','チキンティッカ 1P','マライティッカ 1P','スープ','ミニサラダ',SD,DE],[c2,'Half cheese naan','Saffron rice','Fresh spring rolls (3)','Chicken tikka (1)','Malai tikka (1)','Soup','Mini salad',sd,de]),
   s('nepal_set','ネパールセット','Nepal Set',1750,['豆カレーと、野菜・チキン・マトンから1品','インドライス','焼きチキン','サグ（ほうれん草のバター炒め）','パパド','アチャール（漬け物）','スープ',SA,SD,'デザート（グラブジャムン）'],['Dal, plus vegetable, chicken or mutton curry','Indian rice','Grilled chicken','Saag (buttered spinach)','Papad','Achar (pickles)','Soup',sa,sd,'Dessert (gulab jamun)']),
@@ -138,7 +138,8 @@ export const dinnerSets = [
 ];
 
 const n = (ja, en, v = '') => ({ name:{ ja, en }, v });
-export const setCurries = [n('チキン','Chicken'),n('バターチキン','Butter chicken'),n('ほうれん草チキン','Spinach chicken'),n('チキンマッシュルーム','Chicken mushroom'),n('マトン','Mutton'),n('パラクキーマ','Palak keema'),n('エビ','Prawn'),n('シーフード','Seafood'),n('ダル（豆）','Dal (lentil)'),n('野菜','Vegetable')];
+// 店内メニューの「セットカレー 14種類」と同じ並び（2026年12月に確認）
+export const setCurries = [n('チキン','Chicken'),n('ポーク','Pork'),n('マトン','Mutton'),n('バターチキン','Butter chicken'),n('ポークサグ（ほうれん草）','Pork saag (spinach)'),n('チキンサグ（ほうれん草）','Chicken saag (spinach)'),n('チキンマッシュルーム','Chicken mushroom'),n('チキンキーマ','Chicken keema'),n('マトンキーマ','Mutton keema'),n('パラクキーマ（ほうれん草とひき肉）','Palak keema (spinach and minced meat)'),n('ベジタブル','Vegetable'),n('シーフード','Seafood'),n('ダル（豆）','Dal (lentil)'),n('アルパラク（じゃがいもとほうれん草）','Aloo palak (potato and spinach)')];
 export const naanSwap = [['220',[n('ゴマナン','Sesame'),n('ハニーナン','Honey'),n('ガーリックナン','Garlic')]],['330',[n('チーズナン','Cheese'),n('チョコナン','Chocolate')]],['385',[n('ハニーチーズナン','Honey cheese'),n('ガーリックチーズナン','Garlic cheese'),n('ピザナン','Pizza')]]];
 export const takeNaanSwap = [['216',naanSwap[0][1]],['324',naanSwap[1][1]],['378',naanSwap[2][1]]];
 export const lunchDrinks = [n('ラッシー','Lassi'),n('オレンジジュース','Orange juice'),n('カルピス','Calpis'),n('コーラ','Cola'),n('ジンジャーエール','Ginger ale'),n('ウーロン茶','Oolong tea'),n('コーヒー（ホット / アイス）','Coffee (hot / iced)'),n('チャイ（アイス）','Chai (iced)'),n('チャイ（ホット）','Chai (hot)','110'),n('マンゴーラッシー','Mango lassi','110'),n('マンゴージュース','Mango juice','110'),n('生ビール','Draft beer','220'),n('ハイボール','Highball','220')];
